@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "coway-member",
+    "site": "coway-rerental",
     "public": ".",
     "ignore": [
       "firebase.json",
@@ -10,7 +10,7 @@
     "rewrites": [
       {
         "source": "**",
-        "destination": "/코웨이_멤버십_가입양식_개선.html"
+        "destination": "/index.html"
       }
     ]
   }

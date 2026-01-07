@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>코웨이 멤버십 가입</title>
+    <title>코웨이 사전예약 신청</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
     <style>
         * {
@@ -104,33 +104,6 @@
             margin-right: 8px;
         }
         
-        .membership-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            font-size: 11px;
-            min-width: 600px;
-        }
-        
-        .membership-table th,
-        .membership-table td {
-            border: 1px solid #ddd;
-            padding: 6px 4px;
-            text-align: center;
-            white-space: nowrap;
-            font-size: 10px;
-        }
-        
-        .membership-table th {
-            background-color: #0066cc;
-            color: white;
-        }
-        
-        .membership-table .size-column {
-            background-color: #f0f8ff;
-            font-weight: bold;
-        }
-        
         .submit-btn {
             background-color: #0066cc;
             color: white;
@@ -145,6 +118,61 @@
         
         .submit-btn:hover {
             background-color: #0055aa;
+        }
+        
+        .add-product-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            margin-right: 10px;
+        }
+        
+        .add-product-btn:hover {
+            background-color: #218838;
+        }
+        
+        .product-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .product-item-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .remove-product-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        .remove-product-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .product-list {
+            margin-top: 20px;
         }
         
         .settings-btn {
@@ -211,17 +239,6 @@
             .container {
                 padding: 20px;
             }
-            
-            .membership-table {
-                font-size: 9px;
-                min-width: 550px;
-            }
-            
-            .membership-table th,
-            .membership-table td {
-                padding: 4px 2px;
-                font-size: 9px;
-            }
         }
         
         @media print {
@@ -237,10 +254,6 @@
             
             .submit-btn, .settings-btn {
                 display: none;
-            }
-            
-            .membership-table {
-                font-size: 8px;
             }
         }
     </style>
@@ -263,7 +276,7 @@
     </div>
 
     <div class="container">
-        <h1>코웨이 멤버십 가입</h1>
+        <h1>코웨이 사전예약 신청</h1>
         
         <form>
             <!-- 고객 정보 섹션 -->
@@ -375,119 +388,180 @@
                 </div>
             </div>
             
-            <!-- 멤버십 정보 섹션 -->
+            <!-- 사전예약 제품 정보 섹션 -->
             <div class="form-section">
-                <div class="section-title">멤버십 정보</div>
+                <div class="section-title">사전예약 제품 정보</div>
+                
+                <div class="form-group">
+                    <label for="contract-end-date">약정만기</label>
+                    <input type="month" id="contract-end-date" name="contract-end-date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-name">제품신청명</label>
+                    <input type="text" id="product-name" name="product-name" placeholder="예: 아이콘 정수기">
+                </div>
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="product-size">멤버십 제품 사이즈</label>
-                        <select id="product-size" name="product-size">
+                        <label for="hardness">경도</label>
+                        <select id="hardness" name="hardness">
                             <option value="">선택</option>
-                            <option value="single">싱글/슈퍼싱글</option>
-                            <option value="double">더블/퀸</option>
-                            <option value="king">킹</option>
-                            <option value="large-king">라지킹</option>
+                            <option value="Hard">Hard</option>
+                            <option value="Medium">Medium</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="contract-period">약정기간</label>
-                        <select id="contract-period" name="contract-period">
+                        <label for="size">사이즈</label>
+                        <select id="size" name="size">
                             <option value="">선택</option>
-                            <option value="1year">1년 멤버십</option>
-                            <option value="2year-discount" selected>2년 약정 (15% 할인)</option>
-                            <option value="1year-prepaid">1년 선납 (5% 할인)</option>
+                            <option value="S">싱글(S)</option>
+                            <option value="SS">슈퍼싱글(SS)</option>
+                            <option value="Q">퀸(Q)</option>
+                            <option value="K">킹(K)</option>
+                            <option value="LK">라지킹(LK)</option>
+                            <option value="GK">그레이트킹(GK)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="color">색상</label>
+                        <input type="text" id="color" name="color" placeholder="예: 화이트, 블랙">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">수량</label>
+                        <select id="quantity" name="quantity">
+                            <option value="">선택</option>
+                            <option value="1">1개</option>
+                            <option value="2">2개</option>
+                            <option value="3">3개</option>
+                            <option value="4">4개</option>
+                            <option value="5">5개 이상</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contract-years">약정년수</label>
+                        <select id="contract-years" name="contract-years">
+                            <option value="">선택</option>
+                            <option value="3">3년</option>
+                            <option value="5">5년</option>
+                            <option value="7">7년</option>
+                            <option value="9">9년</option>
                         </select>
                     </div>
                 </div>
+                
+                <button type="button" class="add-product-btn" onclick="addProduct()">제품 추가</button>
+                
+                <!-- 추가된 제품 목록 -->
+                <div class="product-list" id="product-list"></div>
             </div>
             
-            <!-- 메트리스 케어 서비스 요금표 -->
-            <div class="form-section">
-                <div class="section-title">메트리스 케어 서비스 멤버십 요금표</div>
-                <div style="overflow-x: auto;">
-                
-                <table class="membership-table">
-                    <thead>
-                        <tr>
-                            <th rowspan="2">구분</th>
-                            <th rowspan="2">서비스주기</th>
-                            <th colspan="3">멤버십 회비 (월 요금)</th>
-                            <th rowspan="2">1회 서비스 요금</th>
-                        </tr>
-                        <tr>
-                            <th>1년 멤버십</th>
-                            <th>2년 약정<br>(15% 할인)</th>
-                            <th>1년 선납<br>(5% 할인)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td rowspan="2" class="size-column">싱글/슈퍼싱글</td>
-                            <td>3개월</td>
-                            <td>11,500원</td>
-                            <td>9,700원</td>
-                            <td>131,100원</td>
-                            <td rowspan="2">45,000원</td>
-                        </tr>
-                        <tr>
-                            <td>4개월</td>
-                            <td>8,700원</td>
-                            <td>7,300원</td>
-                            <td>99,100원</td>
-                        </tr>
-                        <tr>
-                            <td rowspan="2" class="size-column">더블/퀸</td>
-                            <td>3개월</td>
-                            <td>12,500원</td>
-                            <td>10,600원</td>
-                            <td>142,500원</td>
-                            <td rowspan="2">50,000원</td>
-                        </tr>
-                        <tr>
-                            <td>4개월</td>
-                            <td>9,700원</td>
-                            <td>8,200원</td>
-                            <td>110,500원</td>
-                        </tr>
-                        <tr>
-                            <td rowspan="2" class="size-column">킹</td>
-                            <td>3개월</td>
-                            <td>14,500원</td>
-                            <td>12,300원</td>
-                            <td>165,300원</td>
-                            <td rowspan="2">55,000원</td>
-                        </tr>
-                        <tr>
-                            <td>4개월</td>
-                            <td>11,000원</td>
-                            <td>9,300원</td>
-                            <td>125,400원</td>
-                        </tr>
-                        <tr>
-                            <td rowspan="2" class="size-column">라지킹</td>
-                            <td>3개월</td>
-                            <td>16,000원</td>
-                            <td>13,600원</td>
-                            <td>182,400원</td>
-                            <td rowspan="2">60,000원</td>
-                        </tr>
-                        <tr>
-                            <td>4개월</td>
-                            <td>12,500원</td>
-                            <td>10,600원</td>
-                            <td>142,500원</td>
-                        </tr>
-                    </tbody>
-                </table>
-                </div>
-            </div>
             
             <button type="submit" class="submit-btn">팀장님에게 전송</button>
         </form>
     </div>
     
     <script>
+        // 제품 목록 관리
+        let productList = [];
+        let productCounter = 0;
+        
+        // 제품 추가 함수
+        function addProduct() {
+            const productData = {
+                id: ++productCounter,
+                contractEndDate: document.getElementById('contract-end-date').value,
+                productName: document.getElementById('product-name').value,
+                hardness: document.getElementById('hardness').value,
+                size: document.getElementById('size').value,
+                color: document.getElementById('color').value,
+                quantity: document.getElementById('quantity').value,
+                contractYears: document.getElementById('contract-years').value
+            };
+            
+            // 필수 필드 체크
+            if (!productData.contractEndDate) {
+                alert('약정만기를 선택해주세요.');
+                return;
+            }
+            if (!productData.productName) {
+                alert('제품신청명을 입력해주세요.');
+                return;
+            }
+            
+            productList.push(productData);
+            renderProductList();
+            clearProductForm();
+        }
+        
+        // 제품 삭제 함수
+        function removeProduct(id) {
+            productList = productList.filter(product => product.id !== id);
+            renderProductList();
+        }
+        
+        // 제품 수정 함수
+        function editProduct(id) {
+            const product = productList.find(p => p.id === id);
+            if (product) {
+                document.getElementById('contract-end-date').value = product.contractEndDate;
+                document.getElementById('product-name').value = product.productName;
+                document.getElementById('hardness').value = product.hardness;
+                document.getElementById('size').value = product.size;
+                document.getElementById('color').value = product.color;
+                document.getElementById('quantity').value = product.quantity;
+                document.getElementById('contract-years').value = product.contractYears;
+                
+                // 기존 제품 삭제
+                removeProduct(id);
+            }
+        }
+        
+        // 제품 목록 렌더링
+        function renderProductList() {
+            const productListContainer = document.getElementById('product-list');
+            
+            if (productList.length === 0) {
+                productListContainer.innerHTML = '';
+                return;
+            }
+            
+            let html = '<h4 style="margin-top: 20px; margin-bottom: 15px; color: #333;">추가된 제품 목록</h4>';
+            
+            productList.forEach(product => {
+                html += `
+                    <div class="product-item">
+                        <button class="remove-product-btn" onclick="removeProduct(${product.id})">삭제</button>
+                        <div class="product-item-header">제품 ${product.id}</div>
+                        <div><strong>약정만기:</strong> ${product.contractEndDate || '미입력'}</div>
+                        <div><strong>제품명:</strong> ${product.productName || '미입력'}</div>
+                        <div><strong>경도:</strong> ${product.hardness || '미입력'}</div>
+                        <div><strong>사이즈:</strong> ${product.size || '미입력'}</div>
+                        <div><strong>색상:</strong> ${product.color || '미입력'}</div>
+                        <div><strong>수량:</strong> ${product.quantity ? product.quantity + '개' : '미입력'}</div>
+                        <div><strong>약정년수:</strong> ${product.contractYears ? product.contractYears + '년' : '미입력'}</div>
+                        <button type="button" onclick="editProduct(${product.id})" style="margin-top: 10px; padding: 5px 10px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">수정</button>
+                    </div>
+                `;
+            });
+            
+            productListContainer.innerHTML = html;
+        }
+        
+        // 제품 폼 초기화
+        function clearProductForm() {
+            document.getElementById('contract-end-date').value = '';
+            document.getElementById('product-name').value = '';
+            document.getElementById('hardness').value = '';
+            document.getElementById('size').value = '';
+            document.getElementById('color').value = '';
+            document.getElementById('quantity').value = '';
+            document.getElementById('contract-years').value = '';
+        }
+        
         // 설정 관련 함수들
         function openSettings() {
             document.getElementById('settingsModal').style.display = 'block';
@@ -531,6 +605,20 @@
                 return;
             }
             
+            // 제품이 하나도 추가되지 않은 경우 확인
+            if (productList.length === 0) {
+                const confirmAdd = confirm('추가된 제품이 없습니다. 현재 입력된 제품 정보를 추가하시겠습니까?');
+                if (confirmAdd) {
+                    addProduct();
+                    if (productList.length === 0) {
+                        return; // 추가 실패 시 중단
+                    }
+                } else {
+                    alert('최소 하나의 제품을 추가해주세요.');
+                    return;
+                }
+            }
+            
             // 폼 데이터 수집
             const formData = {
                 customerName: document.getElementById('customer-name').value,
@@ -547,9 +635,7 @@
                 cardCompany: document.getElementById('card-company').value,
                 cardNumber: document.getElementById('card-number').value,
                 expiry: document.getElementById('expiry').value,
-                paymentDate: document.getElementById('payment-date').value,
-                productSize: document.getElementById('product-size').value,
-                contractPeriod: document.getElementById('contract-period').value
+                paymentDate: document.getElementById('payment-date').value
             };
             
             // 문자 메시지 내용 생성
@@ -561,7 +647,7 @@
         });
         
         function createSMSMessage(data) {
-            let message = '[코웨이 멤버십 가입 신청]\n\n';
+            let message = '[코웨이 사전예약 신청]\n\n';
             
             message += '고객 정보\n';
             message += `성함: ${data.customerName || '미입력'}\n`;
@@ -590,22 +676,23 @@
             }
             message += `결제일: ${data.paymentDate ? data.paymentDate + '일' : '미입력'}\n\n`;
             
-            message += '멤버십 정보\n';
-            const sizeMap = {
-                'single': '싱글/슈퍼싱글',
-                'double': '더블/퀸',  
-                'king': '킹',
-                'large-king': '라지킹'
-            };
-            const contractMap = {
-                '1year': '1년 멤버십',
-                '2year-discount': '2년 약정 (15% 할인)',
-                '1year-prepaid': '1년 선납 (5% 할인)'
-            };
-            message += `제품 사이즈: ${sizeMap[data.productSize] || data.productSize || '미입력'}\n`;
-            message += `약정 기간: ${contractMap[data.contractPeriod] || data.contractPeriod || '미입력'}\n\n`;
+            message += '사전예약 제품 정보\n';
+            if (productList.length > 0) {
+                productList.forEach((product, index) => {
+                    message += `[제품 ${index + 1}]\n`;
+                    message += `약정만기: ${product.contractEndDate || '미입력'}\n`;
+                    message += `제품명: ${product.productName || '미입력'}\n`;
+                    message += `경도: ${product.hardness || '미입력'}\n`;
+                    message += `사이즈: ${product.size || '미입력'}\n`;
+                    message += `색상: ${product.color || '미입력'}\n`;
+                    message += `수량: ${product.quantity ? product.quantity + '개' : '미입력'}\n`;
+                    message += `약정년수: ${product.contractYears ? product.contractYears + '년' : '미입력'}\n\n`;
+                });
+            } else {
+                message += '등록된 제품이 없습니다.\n\n';
+            }
             
-            message += '처리 요청드립니다.';
+            message += '사전예약 처리 요청드립니다.';
             
             return message;
         }
