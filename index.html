@@ -241,6 +241,26 @@
             }
         }
         
+        /* 2026 visual refresh */
+        :root { --blue:#175cff; --navy:#112047; --ink:#182036; --muted:#69728a; --line:#e4e9f3; --canvas:#f2f5fb; }
+        body { min-height:100vh; color:var(--ink); background:radial-gradient(circle at 10% 0%,#e3edff 0,transparent 32%),var(--canvas); padding:48px 20px 80px; }
+        button,input,select { font:inherit; }
+        .container { max-width:860px; padding:0; background:transparent; box-shadow:none; }
+        .hero { margin-bottom:26px; padding:10px 4px; }
+        .eyebrow { color:var(--blue); font-size:13px; font-weight:800; letter-spacing:.08em; }
+        h1 { text-align:left; color:var(--navy); margin:10px 0 8px; font-size:clamp(30px,5vw,44px); line-height:1.15; letter-spacing:-.045em; }
+        .hero p { color:var(--muted); font-size:15px; }
+        form { display:grid; gap:18px; }
+        .form-section { margin:0; padding:30px; border:1px solid #dfe4ef; border-radius:24px; background:rgba(255,255,255,.94); box-shadow:0 14px 40px rgba(26,48,95,.07); }
+        .section-title { display:flex; align-items:center; gap:12px; margin-bottom:25px; padding:0; border:0; color:var(--navy); font-size:20px; }
+        .section-title::before { content:attr(data-step); display:grid; place-items:center; width:32px; height:32px; flex:0 0 32px; border-radius:10px; color:#fff; background:var(--blue); font-size:13px; }
+        input,select { min-height:50px; padding:0 15px; border:1px solid var(--line); border-radius:13px; color:var(--ink); background:#fafbfe; font-size:15px; }
+        input:focus,select:focus { border-color:var(--blue); background:#fff; box-shadow:0 0 0 4px rgba(23,92,255,.1); }
+        .form-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+        .radio-group label { flex:1; justify-content:center; min-height:50px; padding:0 15px; border:1px solid var(--line); border-radius:13px; background:#fafbfe; cursor:pointer; }
+        .radio-group label:has(input:checked) { border-color:var(--blue); color:var(--blue); background:#edf3ff; }
+        .submit-btn,.add-product-btn { border-radius:14px; font-weight:800; box-shadow:0 12px 25px rgba(23,92,255,.2); }
+        @media (max-width:640px) { body{padding:28px 14px 55px}.form-section{padding:22px 18px}.form-row{grid-template-columns:1fr;gap:0}.hero{padding-right:48px} }
         @media print {
             body {
                 background: white;
@@ -276,12 +296,16 @@
     </div>
 
     <div class="container">
-        <h1>코웨이 사전예약 신청</h1>
+        <header class="hero">
+            <span class="eyebrow">COWAY PRE-ORDER</span>
+            <h1>코웨이 사전예약 신청</h1>
+            <p>고객 정보와 예약 제품을 입력하면 담당자에게 바로 전달됩니다.</p>
+        </header>
         
         <form>
             <!-- 고객 정보 섹션 -->
             <div class="form-section">
-                <div class="section-title">고객 정보</div>
+                <div class="section-title" data-step="01">고객 정보</div>
                 
                 <div class="form-group">
                     <label for="customer-name">고객님 성함</label>
@@ -336,7 +360,7 @@
             
             <!-- 결제 정보 섹션 -->
             <div class="form-section">
-                <div class="section-title">결제 정보</div>
+                <div class="section-title" data-step="02">결제 정보</div>
                 
                 <div class="form-group">
                     <label>결제 방법</label>
@@ -390,7 +414,7 @@
             
             <!-- 사전예약 제품 정보 섹션 -->
             <div class="form-section">
-                <div class="section-title">사전예약 제품 정보</div>
+                <div class="section-title" data-step="03">사전예약 제품 정보</div>
                 
                 <div class="form-group">
                     <label for="contract-end-date">약정만기</label>
@@ -400,6 +424,17 @@
                 <div class="form-group">
                     <label for="product-name">제품신청명</label>
                     <input type="text" id="product-name" name="product-name" placeholder="예: 아이콘 정수기">
+                </div>
+
+                <div class="form-group">
+                    <label for="care-type">관리방식</label>
+                    <select id="care-type" name="care-type">
+                        <option value="">선택</option>
+                        <option value="토탈케어">토탈케어</option>
+                        <option value="스페셜체인지">스페셜체인지</option>
+                        <option value="베이직케어">베이직케어</option>
+                        <option value="서비스프리">서비스프리</option>
+                    </select>
                 </div>
                 
                 <div class="form-row">
@@ -475,6 +510,7 @@
                 id: ++productCounter,
                 contractEndDate: document.getElementById('contract-end-date').value,
                 productName: document.getElementById('product-name').value,
+                careType: document.getElementById('care-type').value,
                 hardness: document.getElementById('hardness').value,
                 size: document.getElementById('size').value,
                 color: document.getElementById('color').value,
@@ -509,6 +545,7 @@
             if (product) {
                 document.getElementById('contract-end-date').value = product.contractEndDate;
                 document.getElementById('product-name').value = product.productName;
+                document.getElementById('care-type').value = product.careType || '';
                 document.getElementById('hardness').value = product.hardness;
                 document.getElementById('size').value = product.size;
                 document.getElementById('color').value = product.color;
@@ -538,6 +575,7 @@
                         <div class="product-item-header">제품 ${product.id}</div>
                         <div><strong>약정만기:</strong> ${product.contractEndDate || '미입력'}</div>
                         <div><strong>제품명:</strong> ${product.productName || '미입력'}</div>
+                        <div><strong>관리방식:</strong> ${product.careType || '미선택'}</div>
                         <div><strong>경도:</strong> ${product.hardness || '미입력'}</div>
                         <div><strong>사이즈:</strong> ${product.size || '미입력'}</div>
                         <div><strong>색상:</strong> ${product.color || '미입력'}</div>
@@ -555,6 +593,7 @@
         function clearProductForm() {
             document.getElementById('contract-end-date').value = '';
             document.getElementById('product-name').value = '';
+            document.getElementById('care-type').value = '';
             document.getElementById('hardness').value = '';
             document.getElementById('size').value = '';
             document.getElementById('color').value = '';
@@ -682,6 +721,7 @@
                     message += `[제품 ${index + 1}]\n`;
                     message += `약정만기: ${product.contractEndDate || '미입력'}\n`;
                     message += `제품명: ${product.productName || '미입력'}\n`;
+                    message += `관리방식: ${product.careType || '미선택'}\n`;
                     message += `경도: ${product.hardness || '미입력'}\n`;
                     message += `사이즈: ${product.size || '미입력'}\n`;
                     message += `색상: ${product.color || '미입력'}\n`;
